@@ -1,0 +1,46 @@
+@import url( 'https://fonts.googleapis.com/css?family=Oswald|Ubuntu');
+$white: #eee;
+$main: #111;
+$second: #007bb5;
+
+body {
+	padding: 0;
+	margin: 0;
+	font-family: Ubuntu;
+	background: $main;
+	color: $white;
+}
+
+a {
+	text-decoration: none;
+	border: 2px solid transparent;
+	color: $second;
+	transition: 0.3s;
+
+	&:focus,
+	&:hover {
+		border-bottom: 2px solid $second;
+		color: $white;
+		text-decoration: none;
+	}
+}
+
+.hero {
+	text-align: center;
+	margin-top: 200px;
+	margin-bottom: 100px;
+
+	h1 {
+		font-family: Oswald;
+		font-size: 5rem;
+		letter-spacing: 10px;
+		@media (max-width: 767px) {
+			font-size: 4rem;
+			letter-spacing: 5px;
+		}
+		@media (max-width: 575px) {
+			font-size: 3rem;
+			letter-spacing: 0;
+		}
+	}
+}
