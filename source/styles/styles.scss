@@ -11,20 +11,6 @@ body {
 	color: $white;
 }
 
-a {
-	text-decoration: none;
-	border: 2px solid transparent;
-	color: $second;
-	transition: 0.3s;
-
-	&:focus,
-	&:hover {
-		border-bottom: 2px solid $second;
-		color: $white;
-		text-decoration: none;
-	}
-}
-
 .hero {
 	text-align: center;
 	margin-top: 200px;

@@ -51,9 +51,9 @@ $colors: ( "mail": #0072C6, "facebook": #3b5999, "linkedin": #0077b5, "github": 
 
     &:focus:after,
     &:hover:after {
-      width: $radius + 4;
-      height: $radius + 4;
-      margin-left: -1 * $radius / 2 - 2;
+      width: $radius + 2;
+      height: $radius + 2;
+      margin-left: -1 * $radius / 2 - 1;
     }
   }
 }
