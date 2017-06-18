@@ -13,8 +13,10 @@ class Star {
       'box-shadow': '0 0 ' + Math.random() * 10 + 'px ' + color
     });
     this.$elem.appendTo('.sky');
-    setTimeout(() => this.move(), 1);
-    setInterval(() => this.move(), 180 * 1000);
+    if (window.innerWidth >= 992) {
+      setTimeout(() => this.move(), 1);
+      setInterval(() => this.move(), 180 * 1000);
+    }
   }
 
   move() {
