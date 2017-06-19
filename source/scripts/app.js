@@ -1,5 +1,5 @@
 const colors = ['#f5d76e', '#f7ca18', '#f4d03f', '#ececec', '#ecf0f1', '#a2ded0'];
-const count = 250;
+const count = 100;
 
 class Star {
   constructor() {
