@@ -1,8 +1,9 @@
-const colors = ['#f5d76e', '#f7ca18', '#f4d03f', '#ececec', '#ecf0f1', '#a2ded0'];
-const count = 100;
+const colors = ['#f7ca18', '#ffa371', '#f4d03f', '#a6a8ff', '#fffa86', '#ecf0f1', '#a87bff', '#a2ded0'];
+const staticStars = 100;
+const movingStars = 10;
 
 class Star {
-  constructor() {
+  constructor(move) {
     let size = Math.random() * 3;
     let color = colors[Math.floor(Math.random() * colors.length)];
     this.$elem = $('<span></span>').css({
@@ -13,7 +14,7 @@ class Star {
       'box-shadow': '0 0 ' + Math.random() * 10 + 'px ' + color
     });
     this.$elem.appendTo('.sky');
-    if (window.innerWidth >= 992) {
+    if (move === true && window.innerWidth >= 992) {
       setTimeout(() => this.move(), 1);
       setInterval(() => this.move(), 180 * 1000);
     }
@@ -24,4 +25,5 @@ class Star {
   }
 }
 
-for (let i = 0; i < count; i++) new Star();
+for (let i = 0; i < staticStars; i++) new Star();
+for (let i = 0; i < movingStars; i++) new Star(true);
