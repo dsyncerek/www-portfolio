@@ -1,5 +1,5 @@
 const colors = ['#f7ca18', '#ffa371', '#f4d03f', '#a6a8ff', '#fffa86', '#ecf0f1', '#a87bff', '#a2ded0'];
-const staticStars = 100;
+const staticStars = Math.floor(window.innerHeight * window.innerWidth / 10000);
 const movingStars = 10;
 
 class Star {
