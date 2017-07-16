@@ -6,40 +6,40 @@ const image = require('gulp-image');
 const cleanCSS = require('gulp-clean-css');
 const babel = require('gulp-babel');
 
-gulp.task('scripts', function() {
-  gulp.src('source/scripts/**/*.js')
-    .pipe(concat('main.js'))
-    .pipe(babel({
-      presets: ['es2015']
-    }))
-    .pipe(uglify())
-    .pipe(gulp.dest('public/scripts/'));
+gulp.task('scripts', function () {
+    gulp.src('source/scripts/**/*.js')
+        .pipe(concat('main.js'))
+        .pipe(babel({
+            presets: ['es2015']
+        }))
+        .pipe(uglify())
+        .pipe(gulp.dest('public/scripts/'));
 });
 
-gulp.task('styles', function() {
-  gulp.src('source/styles/**/*.scss')
-    .pipe(concat('styles.css'))
-    .pipe(sass())
-    .pipe(cleanCSS({
-      compatibility: 'ie8'
-    }))
-    .pipe(gulp.dest('public/styles/'));
+gulp.task('styles', function () {
+    gulp.src('source/styles/**/*.scss')
+        .pipe(concat('styles.css'))
+        .pipe(sass())
+        .pipe(cleanCSS({
+            compatibility: 'ie8'
+        }))
+        .pipe(gulp.dest('public/styles/'));
 });
 
-gulp.task('images', function() {
-  gulp.src('source/images/*')
-    .pipe(image())
-    .pipe(gulp.dest('public/images/'));
+gulp.task('images', function () {
+    gulp.src('source/images/*')
+        .pipe(image())
+        .pipe(gulp.dest('public/images/'));
 });
 
-gulp.task('others', function() {
-  gulp.src('source/*')
-    .pipe(gulp.dest('public/'));
+gulp.task('others', function () {
+    gulp.src('source/*')
+        .pipe(gulp.dest('public/'));
 });
 
-gulp.task('default', ['scripts', 'styles', 'images', 'others'], function() {
-  gulp.watch('source/scripts/**/*.js', ['scripts']);
-  gulp.watch('source/styles/**/*.scss', ['styles']);
-  gulp.watch('source/images/**/*', ['images']);
-  gulp.watch('source/*', ['others']);
+gulp.task('default', ['scripts', 'styles', 'images', 'others'], function () {
+    gulp.watch('source/scripts/**/*.js', ['scripts']);
+    gulp.watch('source/styles/**/*.scss', ['styles']);
+    gulp.watch('source/images/**/*', ['images']);
+    gulp.watch('source/*', ['others']);
 });

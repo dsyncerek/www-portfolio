@@ -1,27 +1,25 @@
 .sky {
-  background: $main;
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  z-index: -1;
-
-  &__galaxy {
-    position: absolute;
-    top: -25%;
-    left: -25%;
-    width: 50%;
-    height: 50%;
-    transition: 180s linear;
-  }
-
-  span {
-    position: absolute;
-    display: block;
-    border-radius: 100%;
-    opacity: 0.75;
+    background: $main;
+    position: fixed;
     top: 0;
     left: 0;
-  }
+    bottom: 0;
+    right: 0;
+    z-index: -1;
+    &__galaxy {
+        position: absolute;
+        top: -25%;
+        left: -25%;
+        width: 50%;
+        height: 50%;
+        transition: 180s linear;
+    }
+    span {
+        position: absolute;
+        display: block;
+        border-radius: 100%;
+        opacity: 0.75;
+        top: 0;
+        left: 0;
+    }
 }

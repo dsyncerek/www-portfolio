@@ -1,20 +1,20 @@
 {
-  "name": "portfolio",
-  "version": "1.0.0",
-  "author": "dsyncerek",
-  "homepage": "https://github.com/dsyncerek/portfolio",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/dsyncerek/portfolio.git"
-  },
-  "devDependencies": {
-    "gulp": "*",
-    "gulp-concat": "*",
-    "gulp-uglify": "*",
-    "gulp-sass": "*",
-    "gulp-image": "*",
-    "gulp-clean-css": "*",
-    "gulp-babel": "*",
-    "babel-preset-es2015": "*"
-  }
+    "name": "portfolio",
+    "version": "1.0.0",
+    "author": "dsyncerek",
+    "homepage": "https://github.com/dsyncerek/portfolio",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/dsyncerek/portfolio.git"
+    },
+    "devDependencies": {
+        "gulp": "*",
+        "gulp-concat": "*",
+        "gulp-uglify": "*",
+        "gulp-sass": "*",
+        "gulp-image": "*",
+        "gulp-clean-css": "*",
+        "gulp-babel": "*",
+        "babel-preset-es2015": "*"
+    }
 }
