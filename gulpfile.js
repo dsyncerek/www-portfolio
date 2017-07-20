@@ -5,6 +5,8 @@ const sass = require('gulp-sass');
 const image = require('gulp-image');
 const cleanCSS = require('gulp-clean-css');
 const babel = require('gulp-babel');
+const autoprefixer = require('gulp-autoprefixer');
+const connect = require('gulp-connect');
 
 gulp.task('scripts', function () {
     gulp.src('source/scripts/**/*.js')
@@ -20,6 +22,7 @@ gulp.task('styles', function () {
     gulp.src('source/styles/**/*.scss')
         .pipe(concat('styles.css'))
         .pipe(sass())
+        .pipe(autoprefixer())
         .pipe(cleanCSS({
             compatibility: 'ie8'
         }))
@@ -42,4 +45,10 @@ gulp.task('default', ['scripts', 'styles', 'images', 'others'], function () {
     gulp.watch('source/styles/**/*.scss', ['styles']);
     gulp.watch('source/images/**/*', ['images']);
     gulp.watch('source/*', ['others']);
+
+    connect.server({
+        root: 'public',
+        livereload: true,
+        port: 3001
+    });
 });
