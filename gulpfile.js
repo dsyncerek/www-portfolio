@@ -2,11 +2,30 @@ const gulp = require('gulp');
 const concat = require('gulp-concat');
 const uglify = require('gulp-uglify');
 const sass = require('gulp-sass');
-const image = require('gulp-image');
 const cleanCSS = require('gulp-clean-css');
 const babel = require('gulp-babel');
 const autoprefixer = require('gulp-autoprefixer');
-const connect = require('gulp-connect');
+const browserSync = require('browser-sync').create();
+
+var files = ['source/fonts/**/*.*', 'source/images/**/*.*', 'source/svg/**/*.*', 'source/*'];
+
+gulp.task('serve', ['scripts', 'styles', 'copy'], function () {
+    gulp.watch('source/scripts/**/*.js', ['scripts']);
+    gulp.watch('source/styles/**/*.scss', ['styles']);
+    gulp.watch('source/images/**/*', ['images']);
+    gulp.watch(files, ['copy']);
+    gulp.watch("public/**/*").on('change', browserSync.reload);
+
+    browserSync.init({
+        server: {
+            baseDir: "./public"
+        }
+    });
+});
+
+gulp.task('reload', function () {
+    browserSync.reload();
+});
 
 gulp.task('scripts', function () {
     gulp.src('source/scripts/**/*.js')
@@ -19,7 +38,7 @@ gulp.task('scripts', function () {
 });
 
 gulp.task('styles', function () {
-    gulp.src('source/styles/**/*.scss')
+    gulp.src(['source/styles/**/*.scss', 'source/styles/**/*.css'])
         .pipe(concat('styles.css'))
         .pipe(sass())
         .pipe(autoprefixer())
@@ -29,26 +48,12 @@ gulp.task('styles', function () {
         .pipe(gulp.dest('public/styles/'));
 });
 
-gulp.task('images', function () {
-    gulp.src('source/images/*')
-        .pipe(image())
-        .pipe(gulp.dest('public/images/'));
-});
-
-gulp.task('others', function () {
-    gulp.src('source/*')
+gulp.task('copy', function () {
+    return gulp.src(files, {
+            base: 'source/'
+        })
         .pipe(gulp.dest('public/'));
 });
 
-gulp.task('default', ['scripts', 'styles', 'images', 'others'], function () {
-    gulp.watch('source/scripts/**/*.js', ['scripts']);
-    gulp.watch('source/styles/**/*.scss', ['styles']);
-    gulp.watch('source/images/**/*', ['images']);
-    gulp.watch('source/*', ['others']);
-
-    connect.server({
-        root: 'public',
-        livereload: true,
-        port: 3001
-    });
-});
+gulp.task('default', ['serve']);
+gulp.task('build', ['scripts', 'styles', 'copy']);
