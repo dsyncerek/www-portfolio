@@ -12,7 +12,6 @@
         "gulp-concat": "*",
         "gulp-uglify": "*",
         "gulp-sass": "*",
-        "gulp-image": "*",
         "gulp-clean-css": "*",
         "gulp-babel": "*",
         "babel-preset-es2015": "*",

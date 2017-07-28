@@ -12,7 +12,6 @@ var files = ['source/fonts/**/*.*', 'source/images/**/*.*', 'source/svg/**/*.*',
 gulp.task('serve', ['scripts', 'styles', 'copy'], function () {
     gulp.watch('source/scripts/**/*.js', ['scripts']);
     gulp.watch('source/styles/**/*.scss', ['styles']);
-    gulp.watch('source/images/**/*', ['images']);
     gulp.watch(files, ['copy']);
     gulp.watch("public/**/*").on('change', browserSync.reload);
 
