@@ -7,17 +7,22 @@ const babel = require('gulp-babel');
 const autoprefixer = require('gulp-autoprefixer');
 const browserSync = require('browser-sync').create();
 
-var files = ['source/fonts/**/*.*', 'source/images/**/*.*', 'source/svg/**/*.*', 'source/*'];
+let src = 'source/';
+let dest = 'public/';
+
+let files = [src + 'fonts/**/*', src + 'images/**/*', src + 'views/**/*', src + '*'];
 
 gulp.task('serve', ['scripts', 'styles', 'copy'], function () {
-    gulp.watch('source/scripts/**/*.js', ['scripts']);
-    gulp.watch('source/styles/**/*.scss', ['styles']);
+
+    gulp.watch(src + 'scripts/**/*.js', ['scripts']);
+    gulp.watch(src + 'styles/**/*.scss', ['styles']);
     gulp.watch(files, ['copy']);
-    gulp.watch("public/**/*").on('change', browserSync.reload);
+
+    gulp.watch(dest + "**/*").on('change', browserSync.reload);
 
     browserSync.init({
         server: {
-            baseDir: "./public"
+            baseDir: dest
         }
     });
 });
@@ -27,31 +32,30 @@ gulp.task('reload', function () {
 });
 
 gulp.task('scripts', function () {
-    gulp.src('source/scripts/**/*.js')
+    gulp.src(src + 'scripts/**/*.js')
         .pipe(concat('main.js'))
         .pipe(babel({
             presets: ['es2015']
         }))
         .pipe(uglify())
-        .pipe(gulp.dest('public/scripts/'));
+        .pipe(gulp.dest(dest + 'scripts/'));
 });
 
 gulp.task('styles', function () {
-    gulp.src(['source/styles/**/*.scss', 'source/styles/**/*.css'])
-        .pipe(concat('styles.css'))
+    gulp.src(src + 'styles/styles.scss')
         .pipe(sass())
         .pipe(autoprefixer())
         .pipe(cleanCSS({
             compatibility: 'ie8'
         }))
-        .pipe(gulp.dest('public/styles/'));
+        .pipe(gulp.dest(dest + 'styles/'));
 });
 
 gulp.task('copy', function () {
-    return gulp.src(files, {
-            base: 'source/'
+    gulp.src(files, {
+            base: src
         })
-        .pipe(gulp.dest('public/'));
+        .pipe(gulp.dest(dest));
 });
 
 gulp.task('default', ['serve']);

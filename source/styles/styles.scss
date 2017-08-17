@@ -10,18 +10,18 @@ body {
     color: $white;
 }
 
-.hero {
+header {
     text-align: center;
     margin-top: 200px;
-    margin-bottom: 100px;
+    padding: 0 15px;
     @media (max-width: 575px) {
         margin-top: 100px;
-        margin-bottom: 50px;
     }
     h1 {
         font-family: Oswald;
         font-size: 5rem;
         letter-spacing: 10px;
+        margin: 0;
         @media (max-width: 767px) {
             font-size: 4rem;
             letter-spacing: 5px;
@@ -32,3 +32,25 @@ body {
         }
     }
 }
+
+main {
+    padding: 0 15px;
+    margin-bottom: 100px;
+    margin-top: 50px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    p {
+        flex: 0 0 450px;
+        margin: 0;
+        line-height: 26px;
+        max-width: 100%;
+    }
+    @media (max-width: 575px) {
+        margin-top: 25px;
+        margin-bottom: 50px;
+    }
+}
+
+@import 'components/sky.scss';
+@import 'components/social.scss';
