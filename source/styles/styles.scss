@@ -1,7 +1,9 @@
 @import url('https://fonts.googleapis.com/css?family=Oswald|Ubuntu');
+
 $white: #eee;
 $main: #111;
 $second: #007bb5;
+
 body {
     padding: 0;
     margin: 0;
@@ -50,6 +52,10 @@ main {
         margin-top: 25px;
         margin-bottom: 50px;
     }
+}
+
+footer {
+    padding: 0 15px;
 }
 
 @import 'components/sky.scss';
