@@ -37,8 +37,8 @@ gulp.task('serve', ['scripts', 'styles', 'images', 'copy'], () => {
     gulp.watch(files.styles.watch || files.styles.source, ['styles']);
     gulp.watch(files.images.watch || files.images.source, ['images']);
     gulp.watch(files.others, ['copy']);
-    gulp.watch('index.html', () => {
-        gulp.src('index.html')
+    gulp.watch(base.source + '*.html', () => {
+        gulp.src(base.source + '*.html')
             .pipe(browserSync.stream());
     });
 });
