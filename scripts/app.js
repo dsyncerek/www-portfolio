@@ -2,7 +2,7 @@ class Galaxy {
     constructor($parent) {
         let $galaxy = document.createElement('div');
         $galaxy.className = 'sky__galaxy';
-        $galaxy.style.transform = 'translateX(' + $parent.offsetWidth * Math.random() + 'px) translateY(' + $parent.offsetHeight * Math.random() + 'px)'
+        $galaxy.style.transform = 'translateX(' + $parent.offsetWidth * Math.random() + 'px) translateY(' + $parent.offsetHeight * Math.random() + 'px)';
         $parent.appendChild($galaxy);
         this.$galaxy = $galaxy;
         this.$parent = $parent;

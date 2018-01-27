@@ -1,62 +1,79 @@
 const gulp = require('gulp');
 const concat = require('gulp-concat');
 const uglify = require('gulp-uglify');
+const babel = require('gulp-babel');
 const sass = require('gulp-sass');
 const cleanCSS = require('gulp-clean-css');
-const babel = require('gulp-babel');
 const autoprefixer = require('gulp-autoprefixer');
+const combinemq = require('gulp-combine-mq');
+const imagemin = require('gulp-imagemin');
 const browserSync = require('browser-sync').create();
 
-let src = 'source/';
-let dest = 'public/';
+const base = {
+    source: './',
+    destination: 'assets/',
+};
 
-let files = [src + 'fonts/**/*', src + 'images/**/*', src + 'views/**/*', src + '*'];
+const files = {
+    styles: {
+        source: base.source + 'styles/styles.scss',
+        watch: 'styles/**/*',
+        destination: base.destination + 'styles/',
+    },
+    scripts: {
+        source: base.source + 'scripts/**/*',
+        destination: base.destination + 'scripts/',
+    },
+    images: {
+        source: base.source + 'images/**/*',
+        destination: base.destination + 'images/',
+    },
+    others: [base.source + 'fonts/**/*', base.source + 'views/**/*', base.source + 'fonts/**/*', base.source + 'libs/**/*'],
+};
 
-gulp.task('serve', ['scripts', 'styles', 'copy'], function () {
-
-    gulp.watch(src + 'scripts/**/*.js', ['scripts']);
-    gulp.watch(src + 'styles/**/*.scss', ['styles']);
-    gulp.watch(files, ['copy']);
-
-    gulp.watch(dest + "**/*").on('change', browserSync.reload);
-
-    browserSync.init({
-        server: {
-            baseDir: dest
-        }
+gulp.task('serve', ['scripts', 'styles', 'images', 'copy'], () => {
+    browserSync.init({server: {baseDir: base.source}});
+    gulp.watch(files.scripts.watch || files.scripts.source, ['scripts']);
+    gulp.watch(files.styles.watch || files.styles.source, ['styles']);
+    gulp.watch(files.images.watch || files.images.source, ['images']);
+    gulp.watch(files.others, ['copy']);
+    gulp.watch('index.html', () => {
+        gulp.src('index.html')
+            .pipe(browserSync.stream());
     });
 });
 
-gulp.task('reload', function () {
-    browserSync.reload();
-});
-
-gulp.task('scripts', function () {
-    gulp.src(src + 'scripts/**/*.js')
+gulp.task('scripts', () => {
+    gulp.src(files.scripts.source)
         .pipe(concat('main.js'))
-        .pipe(babel({
-            presets: ['es2015']
-        }))
+        .pipe(babel({presets: ['es2015']}))
         .pipe(uglify())
-        .pipe(gulp.dest(dest + 'scripts/'));
+        .pipe(gulp.dest(files.scripts.destination))
+        .pipe(browserSync.stream());
 });
 
-gulp.task('styles', function () {
-    gulp.src(src + 'styles/styles.scss')
+gulp.task('styles', () => {
+    gulp.src(files.styles.source)
         .pipe(sass())
         .pipe(autoprefixer())
-        .pipe(cleanCSS({
-            compatibility: 'ie8'
-        }))
-        .pipe(gulp.dest(dest + 'styles/'));
+        .pipe(cleanCSS({compatibility: 'ie8'}))
+        .pipe(combinemq({beautify: false}))
+        .pipe(gulp.dest(files.styles.destination))
+        .pipe(browserSync.stream());
 });
 
-gulp.task('copy', function () {
-    gulp.src(files, {
-            base: src
-        })
-        .pipe(gulp.dest(dest));
+gulp.task('images', () => {
+    gulp.src(files.images.source)
+        .pipe(imagemin())
+        .pipe(gulp.dest(files.images.destination))
+        .pipe(browserSync.stream());
+});
+
+gulp.task('copy', () => {
+    gulp.src(files.others, {base: base.source})
+        .pipe(gulp.dest(base.destination))
+        .pipe(browserSync.stream());
 });
 
 gulp.task('default', ['serve']);
-gulp.task('build', ['scripts', 'styles', 'copy']);
+gulp.task('build', ['scripts', 'styles', 'images', 'copy']);
