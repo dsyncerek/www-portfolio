@@ -17,7 +17,7 @@
         "gulp-clean-css": "*",
         "gulp-autoprefixer": "*",
         "gulp-combine-mq": "*",
-        "gulp-imagemin": "*",
+        "gulp-image": "*",
         "browser-sync": "*"
     }
 }

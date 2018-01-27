@@ -6,7 +6,7 @@ const sass = require('gulp-sass');
 const cleanCSS = require('gulp-clean-css');
 const autoprefixer = require('gulp-autoprefixer');
 const combinemq = require('gulp-combine-mq');
-const imagemin = require('gulp-imagemin');
+const image = require('gulp-image');
 const browserSync = require('browser-sync').create();
 
 const base = {
@@ -64,7 +64,7 @@ gulp.task('styles', () => {
 
 gulp.task('images', () => {
     gulp.src(files.images.source)
-        .pipe(imagemin())
+        .pipe(image())
         .pipe(gulp.dest(files.images.destination))
         .pipe(browserSync.stream());
 });
