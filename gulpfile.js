@@ -46,7 +46,7 @@ gulp.task('serve', ['scripts', 'styles', 'images', 'copy'], () => {
 gulp.task('scripts', () => {
     gulp.src(files.scripts.source)
         .pipe(concat('main.js'))
-        .pipe(babel({presets: ['es2015']}))
+        .pipe(babel({presets: ['env']}))
         .pipe(uglify())
         .pipe(gulp.dest(files.scripts.destination))
         .pipe(browserSync.stream());
@@ -55,9 +55,9 @@ gulp.task('scripts', () => {
 gulp.task('styles', () => {
     gulp.src(files.styles.source)
         .pipe(sass())
-        .pipe(autoprefixer())
-        .pipe(cleanCSS({compatibility: 'ie8'}))
+        .pipe(autoprefixer({browsers: ['last 2 versions']}))
         .pipe(combinemq({beautify: false}))
+		.pipe(cleanCSS({compatibility: 'ie8'}))
         .pipe(gulp.dest(files.styles.destination))
         .pipe(browserSync.stream());
 });

@@ -1,5 +1,5 @@
 $radius: 50px;
-$colors: ("mail": #dd4b39, "facebook": #3b5999, "linkedin": #0077b5, "github": #6e5494, "codepen": #212121, "steam": #7da10e, "bridge": #bb0000, "snapchat":#EEC900, "twitter": #55acee, "instagram": #e4405f);
+$colors: ("mail": #0072C6, "facebook": #3b5999, "linkedin": #0077b5, "github": #6e5494, "codepen": #212121, "steam": #7da10e, "bridge": #bb0000, "snapchat":#EEC900, "twitter": #55acee, "instagram": #e4405f, "npmjs": #C12127);
 
 .social {
     display: flex;
@@ -49,16 +49,17 @@ $colors: ("mail": #dd4b39, "facebook": #3b5999, "linkedin": #0077b5, "github": #
             height: $radius + 2;
             margin-left: -1 * $radius / 2 - 1;
         }
+        @each $name, $color in $colors {
+            &--#{$name} {
+                i {
+                    color: $color;
+                }
+                &:after {
+                    background: $color;
+                }
+            }
+        }
+
     }
 }
 
-@each $name, $color in $colors {
-    .#{$name} {
-        i {
-            color: $color;
-        }
-        &:after {
-            background: $color;
-        }
-    }
-}

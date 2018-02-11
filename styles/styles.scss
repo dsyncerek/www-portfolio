@@ -48,6 +48,16 @@ main {
         line-height: 26px;
         max-width: 100%;
     }
+    a {
+        color: $second;
+        text-decoration: none;
+        position: relative;
+        transition: 0.3s;
+        font-weight: bold;
+        &:hover, &:focus {
+            color: $white;
+        }
+    }
     @media (max-width: 575px) {
         margin-top: 25px;
         margin-bottom: 50px;
