@@ -13,6 +13,7 @@
         "gulp-concat": "*",
         "gulp-image": "*",
         "gulp-sass": "*",
-        "gulp-uglify": "*"
+        "gulp-uglify": "*",
+        "gulp-sourcemaps": "*"
     }
 }
