@@ -7,29 +7,35 @@ const cleanCSS = require('gulp-clean-css');
 const autoprefixer = require('gulp-autoprefixer');
 const combinemq = require('gulp-combine-mq');
 const image = require('gulp-image');
+const sourcemaps = require('gulp-sourcemaps');
 const browserSync = require('browser-sync').create();
 
 const base = {
-    source: './',
-    destination: 'assets/',
+    source: `.`,
+    destination: `assets`,
 };
 
 const files = {
     styles: {
-        source: base.source + 'styles/styles.scss',
-        watch: 'styles/**/*',
-        destination: base.destination + 'styles/',
+        source: `${base.source}/styles/styles.scss`,
+        watch: `styles/**/*`,
+        destination: `${base.destination}/styles/`,
     },
     scripts: {
-        source: base.source + 'scripts/**/*',
-        destination: base.destination + 'scripts/',
+        source: `${base.source}/scripts/**/*`,
+        destination: `${base.destination}/scripts/`,
     },
     images: {
-        source: base.source + 'images/**/*',
-        destination: base.destination + 'images/',
+        source: `${base.source}/images/**/*`,
+        destination: `${base.destination}/images/`,
     },
-    copy: base.source + 'vendor/**/*',
-    html: base.source + '*.html',
+    html: `${base.source}/*.html`,
+    copy: [
+        `${base.source}/fonts/**/*`,
+        `${base.source}/views/**/*`,
+        `${base.source}/fonts/**/*`,
+        `${base.source}/libs/**/*`,
+    ],
 };
 
 gulp.task('browsersync', () => {
@@ -45,28 +51,29 @@ gulp.task('watch', () => {
 });
 
 gulp.task('scripts', () => {
-    console.log('scripts');
     gulp.src(files.scripts.source)
+        .pipe(sourcemaps.init())
         .pipe(concat('main.js'))
         .pipe(babel({presets: ['env']}))
         .pipe(uglify())
+        .pipe(sourcemaps.write('../maps'))
         .pipe(gulp.dest(files.scripts.destination))
         .pipe(browserSync.stream());
 });
 
 gulp.task('styles', () => {
-    console.log('styles');
     gulp.src(files.styles.source)
+        .pipe(sourcemaps.init())
         .pipe(sass())
         .pipe(autoprefixer({browsers: ['last 2 versions']}))
-        .pipe(combinemq({beautify: false}))
+        .pipe(combinemq())
         .pipe(cleanCSS({compatibility: 'ie8'}))
+        .pipe(sourcemaps.write('../maps'))
         .pipe(gulp.dest(files.styles.destination))
         .pipe(browserSync.stream());
 });
 
 gulp.task('images', () => {
-    console.log('images');
     gulp.src(files.images.source)
         .pipe(image())
         .pipe(gulp.dest(files.images.destination))
@@ -74,7 +81,6 @@ gulp.task('images', () => {
 });
 
 gulp.task('copy', () => {
-    console.log('copy');
     gulp.src(files.copy, {base: base.source})
         .pipe(gulp.dest(base.destination))
         .pipe(browserSync.stream());
