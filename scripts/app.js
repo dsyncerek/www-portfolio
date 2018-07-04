@@ -12,7 +12,7 @@ class Utils {
 class Star {
     constructor($parent, {movable = true, color, size} = {}) {
         this.$parent = $parent;
-        $parent.appendChild(this.createDOMElement(size, color));
+        this.$parent.appendChild(this.createDOMElement(size, color));
 
         if (movable) {
             this.move();
@@ -39,7 +39,7 @@ class Star {
 class Galaxy {
     constructor($parent, {stars = 3, movable = true} = {}) {
         this.$parent = $parent;
-        $parent.appendChild(this.createDOMElement());
+        this.$parent.appendChild(this.createDOMElement());
         this.createElements(stars);
 
         if (movable) {
@@ -70,7 +70,8 @@ class Galaxy {
 
 class Sky {
     constructor(options = {galaxies: 1, starsInGalaxy: 1, freeStaticStars: 1, freeMovableStars: 1}) {
-        document.body.appendChild(this.createDOMElement());
+        this.$parent = document.body;
+        this.$parent.appendChild(this.createDOMElement());
         this.createElements(options);
     }
 
