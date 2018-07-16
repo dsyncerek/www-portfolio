@@ -2,18 +2,18 @@
     "name": "www-portfolio",
     "version": "1.0.0",
     "devDependencies": {
-        "browser-sync": "*",
-        "gulp": "*",
-        "gulp-autoprefixer": "*",
-        "gulp-babel": "*",
-        "babel-core": "*",
-        "babel-preset-env": "*",
-        "gulp-clean-css": "*",
-        "gulp-combine-mq": "*",
-        "gulp-concat": "*",
-        "gulp-image": "*",
-        "gulp-sass": "*",
-        "gulp-uglify": "*",
-        "gulp-sourcemaps": "*"
+        "gulp": "^3.0.0",
+        "gulp-autoprefixer": "^5.0.0",
+        "gulp-clean-css": "^3.0.0",
+        "gulp-combine-mq": "^0.4.0",
+        "gulp-concat": "^2.0.0",
+        "gulp-image": "^4.0.0",
+        "gulp-sass": "^4.0.0",
+        "gulp-uglify": "^3.0.0",
+        "gulp-sourcemaps": "^2.0.0",
+		"gulp-babel": "^7.0.0",
+        "babel-core": "^6.0.0",
+        "babel-preset-env": "^1.0.0",
+		"browser-sync": "^2.24.5"
     }
 }
