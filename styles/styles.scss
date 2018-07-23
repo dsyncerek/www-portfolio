@@ -1,39 +1,7 @@
-@import "base/variables";
+@import "utils/variables";
+@import "base/typography";
 @import "base/fonts";
-
-html {
-    font-size: 62.5%;
-
-    @media (max-width: 1199px) {
-        font-size: 60%;
-    }
-
-    @media (max-width: 991px) {
-        font-size: 57.5%;
-    }
-
-    @media (max-width: 767px) {
-        font-size: 55%;
-    }
-
-    @media (max-width: 575px) {
-        font-size: 52.5%;
-    }
-}
-
-body {
-    padding: 0;
-    margin: 0;
-    font-family: Ubuntu;
-    background: $main;
-    color: $white;
-    font-size: 1.6rem;
-}
-
-.container {
-    padding: 0 15px;
-}
-
+@import "base/base";
 @import "components/header";
 @import "components/main";
 @import "components/footer";

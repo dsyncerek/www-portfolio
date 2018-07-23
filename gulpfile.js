@@ -7,7 +7,13 @@ const cleanCSS = require('gulp-clean-css');
 const autoprefixer = require('gulp-autoprefixer');
 const combinemq = require('gulp-combine-mq');
 const image = require('gulp-image');
+const addsrc = require('gulp-add-src');
 const sourcemaps = require('gulp-sourcemaps');
+const order = require('gulp-order');
+const rename = require('gulp-rename');
+const csso = require('gulp-csso');
+const clean = require('gulp-clean');
+const plumber = require('gulp-plumber');
 const browserSync = require('browser-sync').create();
 
 const base = {
@@ -16,75 +22,97 @@ const base = {
 };
 
 const files = {
+    html: {
+        source: `${base.source}/*.html`
+    },
     styles: {
         source: `${base.source}/styles/styles.scss`,
         watch: `styles/**/*`,
         destination: `${base.destination}/styles/`,
     },
     scripts: {
-        source: `${base.source}/scripts/**/*`,
+        source: `${base.source}/scripts/*.js`,
+        watch: `scripts/**/*`,
         destination: `${base.destination}/scripts/`,
+    },
+    vendors: {
+        source: `${base.source}/scripts/vendors/**/*`,
     },
     images: {
         source: `${base.source}/images/**/*`,
         destination: `${base.destination}/images/`,
     },
-    html: `${base.source}/*.html`,
     copy: [
         `${base.source}/fonts/**/*`,
-        `${base.source}/views/**/*`,
-        `${base.source}/fonts/**/*`,
-        `${base.source}/libs/**/*`,
-    ],
+        `${base.source}/views/**/*`
+    ]
 };
 
-gulp.task('browsersync', () => {
-    browserSync.init({server: {baseDir: base.source}});
-});
+const showError = err => console.log(err.message);
 
-gulp.task('watch', () => {
-    gulp.watch(files.scripts.watch || files.scripts.source, ['scripts']);
-    gulp.watch(files.styles.watch || files.styles.source, ['styles']);
-    gulp.watch(files.images.watch || files.images.source, ['images']);
-    gulp.watch(files.copy, ['copy']);
-    gulp.watch(files.html, browserSync.reload);
-});
+gulp.task('images', () =>
+    gulp.src(files.images.source)
+        .pipe(image({quiet: true}))
+        .pipe(gulp.dest(files.images.destination))
+        .pipe(browserSync.stream()));
 
-gulp.task('scripts', () => {
+gulp.task('copy', () =>
+    gulp.src(files.copy, {base: base.source})
+        .pipe(gulp.dest(base.destination))
+        .pipe(browserSync.stream()));
+
+gulp.task('clean', () =>
+    gulp.src(base.destination, {read: false, allowEmpty: true})
+        .pipe(clean()));
+
+gulp.task('html', () =>
+    gulp.src(files.html.source)
+        .pipe(browserSync.stream()));
+
+gulp.task('scripts', () =>
     gulp.src(files.scripts.source)
+        .pipe(plumber({errorHandler: showError}))
         .pipe(sourcemaps.init())
         .pipe(concat('main.js'))
         .pipe(babel({presets: ['env']}))
+        .pipe(addsrc(files.vendors.source))
+        .pipe(order(['jquery.js', '!main.js']))
+        .pipe(concat('all.js'))
         .pipe(uglify())
-        .pipe(sourcemaps.write('../maps'))
+        .pipe(sourcemaps.write('./maps'))
         .pipe(gulp.dest(files.scripts.destination))
-        .pipe(browserSync.stream());
-});
+        .pipe(browserSync.stream()));
 
-gulp.task('styles', () => {
+gulp.task('styles', () =>
     gulp.src(files.styles.source)
+        .pipe(plumber({errorHandler: showError}))
         .pipe(sourcemaps.init())
         .pipe(sass())
         .pipe(autoprefixer({browsers: ['last 2 versions']}))
         .pipe(combinemq())
+        .pipe(csso())
         .pipe(cleanCSS({compatibility: 'ie8'}))
-        .pipe(sourcemaps.write('../maps'))
+        .pipe(rename('all.css'))
+        .pipe(sourcemaps.write('./maps'))
         .pipe(gulp.dest(files.styles.destination))
-        .pipe(browserSync.stream());
+        .pipe(browserSync.stream()));
+
+gulp.task('watch', done => {
+    gulp.watch(files.scripts.watch || files.scripts.source, gulp.series('scripts'));
+    gulp.watch(files.styles.watch || files.styles.source, gulp.series('styles'));
+    gulp.watch(files.images.watch || files.images.source, gulp.series('images'));
+    gulp.watch(files.html.watch || files.html.source, gulp.series('html'));
+    gulp.watch(files.copy, gulp.series('copy'));
+    done();
 });
 
-gulp.task('images', () => {
-    gulp.src(files.images.source)
-        .pipe(image())
-        .pipe(gulp.dest(files.images.destination))
-        .pipe(browserSync.stream());
+gulp.task('browsersync', done => {
+    browserSync.init({
+        logLevel: 'silent',
+        notify: false,
+        server: {baseDir: base.source}
+    }, done);
 });
 
-gulp.task('copy', () => {
-    gulp.src(files.copy, {base: base.source})
-        .pipe(gulp.dest(base.destination))
-        .pipe(browserSync.stream());
-});
-
-gulp.task('default', ['build', 'browsersync', 'watch']);
-gulp.task('build', ['scripts', 'styles', 'images', 'copy']);
+gulp.task('build', gulp.series('clean', gulp.parallel('html', 'scripts', 'styles', 'images', 'copy')));
+gulp.task('default', gulp.series('build', gulp.parallel('watch', 'browsersync')));

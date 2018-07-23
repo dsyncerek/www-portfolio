@@ -96,7 +96,7 @@ class Sky {
     }
 }
 
-(function(window) {
+(function (window) {
     new Sky({
         galaxies: window.innerWidth >= 992 ? 10 : 5,
         starsInGalaxy: Math.floor(window.innerHeight * window.innerWidth / 100000),
