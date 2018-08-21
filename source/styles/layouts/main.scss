@@ -8,22 +8,9 @@
         margin-bottom: 50px;
     }
 
-    p {
+    &__description {
         width: 450px;
         max-width: 100%;
         margin: 0 auto;
-        line-height: 26px;
-    }
-
-    a {
-        color: $second;
-        text-decoration: none;
-        position: relative;
-        transition: 0.3s;
-        font-weight: bold;
-
-        &:hover, &:focus {
-            color: $white;
-        }
     }
 }
