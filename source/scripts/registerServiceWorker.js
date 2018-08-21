@@ -1,5 +1,5 @@
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
     window.addEventListener('load', function () {
-        navigator.serviceWorker.register('/sw.js?cache-bust=1');
+        navigator.serviceWorker.register('/assets/sw.js?cache-bust=1');
     });
 }
