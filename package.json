@@ -21,6 +21,8 @@
         "gulp-sourcemaps": "^2.6.4",
         "gulp-svgstore": "^7.0.0",
         "style-loader": "^0.22.1",
+        "stylelint": "^9.5.0",
+        "stylelint-scss": "^3.3.0",
         "webpack-stream": "^5.1.1"
     }
 }
