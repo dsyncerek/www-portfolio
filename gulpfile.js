@@ -42,7 +42,7 @@ const files = {
         destination: `${dirs.build}/scripts/`,
     },
     copy: {
-        source: [`${dirs.public}/**/*`, `!${dirs.public}/images/*`],
+        source: [`${dirs.public}/**/*`, `!${dirs.public}/images/*`, `!${dirs.public}/svg/*`],
         destination: `${dirs.build}/`,
     }
 };
