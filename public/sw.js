@@ -5,8 +5,8 @@ var CACHES = [BASE_CACHE_NAME, RUNTIME_CACHE_NAME];
 
 var urlsToCache = [
     '/',
-    '/assets/styles/styles.css',
-    '/assets/scripts/main.js'
+    '/assets/styles/bundle.css',
+    '/assets/scripts/bundle.js'
 ];
 
 self.addEventListener('install', function (event) {
