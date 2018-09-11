@@ -9,6 +9,7 @@ const sass = require('@csstools/postcss-sass');
 const postcss = require('gulp-postcss');
 const cssnano = require('cssnano');
 const webpack = require('webpack-stream');
+const svgstore = require('gulp-svgstore');
 const browserSync = require('browser-sync').create();
 
 const dirs = {
@@ -24,6 +25,10 @@ const files = {
     },
     images: {
         source: `${dirs.public}/images/**/*`,
+        destination: `${dirs.build}/images/`,
+    },
+    svg: {
+        source: `${dirs.public}/svg/**/*`,
         destination: `${dirs.build}/images/`,
     },
     styles: {
@@ -102,6 +107,13 @@ gulp.task('images', () =>
         .pipe(gulp.dest(files.images.destination))
         .pipe(browserSync.stream()));
 
+gulp.task('svg', () =>
+    gulp.src(files.svg.source)
+        .pipe(image({quiet: true}))
+        .pipe(svgstore())
+        .pipe(gulp.dest(files.svg.destination))
+        .pipe(browserSync.stream()));
+
 gulp.task('html', () =>
     gulp.src(files.html.source)
         .pipe(browserSync.stream()));
@@ -115,6 +127,7 @@ gulp.task('watch', done => {
     gulp.watch(files.scripts.watch || files.scripts.source, gulp.series('scripts'));
     gulp.watch(files.styles.watch || files.styles.source, gulp.series('styles'));
     gulp.watch(files.images.watch || files.images.source, gulp.series('images'));
+    gulp.watch(files.svg.watch || files.svg.source, gulp.series('svg'));
     gulp.watch(files.html.watch || files.html.source, gulp.series('html'));
     gulp.watch(files.copy.watch || files.copy.source, gulp.series('copy'));
     done();
@@ -124,5 +137,5 @@ gulp.task('browsersync', done => {
     browserSync.init(browsersyncConfig, done);
 });
 
-gulp.task('build', gulp.series('clean', gulp.parallel('html', 'scripts', 'styles', 'images', 'copy')));
+gulp.task('build', gulp.series('clean', gulp.parallel('html', 'scripts', 'styles', 'images', 'svg', 'copy')));
 gulp.task('default', gulp.series('build', gulp.parallel('watch', 'browsersync')));
