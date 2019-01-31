@@ -7,7 +7,7 @@ $title-font-sizes: (
 
 .title {
     font-family: Oswald, serif;
-    font-weight: 800;
+    font-weight: 300;
     letter-spacing: 0.05em;
     @include each-breakpoint($title-font-sizes, font-size);
 }
