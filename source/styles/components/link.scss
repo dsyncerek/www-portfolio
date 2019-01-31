@@ -1,0 +1,14 @@
+$link-color: $color-primary;
+
+.link {
+    color: $link-color;
+    text-decoration: none;
+    position: relative;
+    transition: $transition-time;
+    font-weight: bold;
+
+    &:hover,
+    &:focus {
+        color: inherit;
+    }
+}

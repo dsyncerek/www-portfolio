@@ -1,0 +1,9 @@
+$text-line-height: 1.7;
+
+.text {
+    line-height: $text-line-height;
+
+    &:not(:last-child) {
+        margin-bottom: $gutter * 3;
+    }
+}

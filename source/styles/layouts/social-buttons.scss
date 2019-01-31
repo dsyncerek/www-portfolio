@@ -1,0 +1,10 @@
+.social-buttons {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: -$gutter;
+
+    &__button {
+        margin: $gutter ($gutter / 2) 0;
+    }
+}

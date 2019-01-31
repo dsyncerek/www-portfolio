@@ -1,5 +1,8 @@
+$sky-background: $color-bg-default;
+$sky-transition: 180s;
+
 .sky {
-    background: $main;
+    background: $sky-background;
     position: fixed;
     top: 0;
     left: 0;
@@ -13,7 +16,7 @@
         left: -25%;
         width: 50%;
         height: 50%;
-        transition: 180s linear;
+        transition: $sky-transition linear;
     }
 
     &__star {
@@ -23,6 +26,6 @@
         opacity: 0.75;
         top: 0;
         left: 0;
-        transition: 180s linear;
+        transition: $sky-transition linear;
     }
 }

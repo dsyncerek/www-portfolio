@@ -1,0 +1,51 @@
+{% extends 'base/Layout.twig' %}
+
+{% block content %}
+
+  <header class="section section--center section--first">
+    <div class="container">
+      <h1 class="header__title title">
+        Dariusz Syncerek
+      </h1>
+    </div>
+  </header>
+
+  <main class="section section--center">
+    <div class="container container--secondary">
+      <p class="text">
+        Jestem <a class="link" href="https://ftims.edu.p.lodz.pl/user/profile.php?id=13222">studentem informatyki</a> na
+        Politechnice Łódzkiej. Interesuję się technologiami webowymi. W wolnych chwilach gram w
+        <a class="link" href="https://msc.com.pl/cezar/?p=21&pid=15364">brydża sportowego</a> oraz
+        <a class="link" href="https://steamcommunity.com/id/customdark/">gry komputerowe</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="section section--center">
+    <div class="container">
+      <div class="social-buttons">
+        {% include 'blocks/social-button.twig' with {
+          link: 'mailto:dsyncerek@outlook.com',
+          label: 'Email',
+          type: 'mail',
+        } %}
+        {% include 'blocks/social-button.twig' with {
+          link: 'https://www.facebook.com/dsyncerek',
+          label: 'Facebook',
+          type: 'facebook',
+        } %}
+        {% include 'blocks/social-button.twig' with {
+          link: 'https://www.linkedin.com/in/dsyncerek/',
+          label: 'LinkedIn',
+          type: 'linkedin',
+        } %}
+        {% include 'blocks/social-button.twig' with {
+          link: 'https://github.com/dsyncerek',
+          label: 'GitHub',
+          type: 'github',
+        } %}
+      </div>
+    </div>
+  </footer>
+
+{% endblock %}

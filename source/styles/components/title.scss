@@ -1,0 +1,13 @@
+$title-font-sizes: (
+    xs: 2.5em,
+    sm: 3.5em,
+    lg: 4.5em,
+    xl: 5.5em,
+);
+
+.title {
+    font-family: Oswald, serif;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    @include each-breakpoint($title-font-sizes, font-size);
+}
