@@ -1,0 +1,80 @@
+$social-button-radius: 50px;
+$social-button-background: $color-bg-reversed;
+$social-button-active-color: $color-text-default;
+
+$social-button-colors: (
+    "mail": #0072C6,
+    "facebook": #3b5999,
+    "linkedin": #0077b5,
+    "github": #6e5494,
+    "codepen": #212121,
+    "steam": #7da10e,
+    "bridge": #bb0000,
+    "snapchat":#EEC900,
+    "twitter": #55acee,
+    "instagram": #e4405f,
+    "npmjs": #C12127,
+);
+
+.social-button {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: $social-button-radius;
+    height: $social-button-radius;
+    outline: none;
+
+    &__inner {
+        position: relative;
+        display: block;
+        width: $social-button-radius - 2px;
+        height: $social-button-radius - 2px;
+        border-radius: 100%;
+        background: $social-button-background;
+        text-align: center;
+        font-size: $social-button-radius / 2;
+    }
+
+    &__svg {
+        position: relative;
+        z-index: 1;
+        top: 25%;
+        height: 50%;
+        width: 50%;
+        transition: $transition-time;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        display: block;
+        width: 0;
+        height: 0;
+        border-radius: 100%;
+        transition: $transition-time;
+    }
+
+    &:focus,
+    &:hover {
+        color: $social-button-active-color;
+
+        &::after {
+            width: $social-button-radius;
+            height: $social-button-radius;
+            margin-left: $social-button-radius / -2;
+        }
+    }
+
+    @each $name, $color in $social-button-colors {
+        &--#{$name} {
+            color: $color;
+
+            &::after {
+                background: $color;
+            }
+        }
+    }
+}

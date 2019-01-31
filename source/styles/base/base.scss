@@ -1,9 +1,19 @@
-body {
-    padding: 0;
-    margin: 0;
-    background: $main;
+* {
+    &,
+    &::before,
+    &::after {
+        box-sizing: border-box;
+    }
 }
 
-.container {
-    padding: 0 25px;
+html {
+    @include each-breakpoint($font-sizes, font-size);
+}
+
+body {
+    background: $color-bg-default;
+    font-family: $font-family;
+    color: $color-text-default;
+    line-height: 1.2;
+    font-weight: 400;
 }

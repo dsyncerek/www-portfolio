@@ -1,8 +1,8 @@
 {
-    "plugins": [
-        "stylelint-scss"
-    ],
-    "rules": {
-        "declaration-no-important": true
-    }
+  "plugins": [
+    "stylelint-scss"
+  ],
+  "rules": {
+    "declaration-no-important": true
+  }
 }
