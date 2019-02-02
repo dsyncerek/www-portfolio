@@ -2,6 +2,12 @@ $social-button-radius: 50px;
 $social-button-background: $color-bg-reversed;
 $social-button-active-color: $color-text-default;
 
+$social-button-sizes: (
+    xs: 40px,
+    md: 50px,
+    xxl: 60px,
+);
+
 $social-button-colors: (
     "mail": #0072C6,
     "facebook": #3b5999,
@@ -21,19 +27,17 @@ $social-button-colors: (
     display: flex;
     justify-content: center;
     align-items: center;
-    width: $social-button-radius;
-    height: $social-button-radius;
     outline: none;
+    @include each-breakpoint($social-button-sizes, (width, height));
 
     &__inner {
         position: relative;
         display: block;
-        width: $social-button-radius - 2px;
-        height: $social-button-radius - 2px;
+        width: calc(100% - 2px);
+        height: calc(100% - 2px);
         border-radius: 100%;
         background: $social-button-background;
         text-align: center;
-        font-size: $social-button-radius / 2;
     }
 
     &__svg {
@@ -62,9 +66,9 @@ $social-button-colors: (
         color: $social-button-active-color;
 
         &::after {
-            width: $social-button-radius;
-            height: $social-button-radius;
-            margin-left: $social-button-radius / -2;
+            width: 100%;
+            height: 100%;
+            margin-left: -50%;
         }
     }
 
