@@ -2,7 +2,8 @@
   "plugins": [
     "stylelint-scss"
   ],
-  "rules": {
-    "declaration-no-important": true
-  }
+  "extends": [
+    "stylelint-config-recommended",
+    "stylelint-config-recommended-scss"
+  ]
 }
