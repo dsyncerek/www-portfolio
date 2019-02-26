@@ -1,14 +1,15 @@
-$link-color: $color-primary;
-
 .link {
-    color: $link-color;
-    text-decoration: none;
     position: relative;
+    padding: .125em;
+    color: inherit;
+    background: linear-gradient(to bottom, transparent 0, $color-primary 0) no-repeat 0 ($gutter * 1.5);
+    text-decoration: none;
     transition: $transition-time;
     font-weight: 500;
+    outline: none;
 
     &:hover,
     &:focus {
-        color: inherit;
+        background-position: 0 0;
     }
 }
