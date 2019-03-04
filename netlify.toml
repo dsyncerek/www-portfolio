@@ -1,0 +1,19 @@
+[Settings]
+ID = "dsyncerek-www-portfolio"
+
+[build]
+  base = "/"
+  publish = "build/"
+  command = "yarn run build"
+
+[[redirects]]
+  from = "https://festive-sinoussi-42cc19.netlify.com/*"
+  to = "https://dsyncerek.dev/:splat"
+
+[[redirects]]
+  from = "https://dsyncerek.pl/*"
+  to = "https://dsyncerek.dev/:splat"
+
+[[redirects]]
+  from = "https://www.dsyncerek.pl/*"
+  to = "https://dsyncerek.dev/:splat"

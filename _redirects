@@ -1,6 +1,0 @@
-# Redirect domain aliases to primary domain
-https://dsyncerek.pl/* https://dsyncerek.dev/:splat 301!
-https://www.dsyncerek.pl/* https://dsyncerek.dev/:splat 301!
-
-# Optional: Redirect default Netlify subdomain to primary domain
-https://festive-sinoussi-42cc19.netlify.com/* https://dsyncerek.dev/:splat 301!
