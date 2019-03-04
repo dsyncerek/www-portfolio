@@ -3,7 +3,7 @@ ID = "dsyncerek-www-portfolio"
 
 [build]
   base = "/"
-  publish = "buuild/"
+  publish = "build/"
   command = "yarn run build"
 
 [[redirects]]
