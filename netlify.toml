@@ -9,11 +9,14 @@ ID = "dsyncerek-www-portfolio"
 [[redirects]]
   from = "http://upbeat-beaver-8058a1.netlify.com/*"
   to = "https://dsyncerek.dev/:splat"
+  force = true
 
 [[redirects]]
   from = "https://dsyncerek.pl/*"
   to = "https://dsyncerek.dev/:splat"
+  force = true
 
 [[redirects]]
   from = "https://www.dsyncerek.pl/*"
   to = "https://dsyncerek.dev/:splat"
+  force = true
