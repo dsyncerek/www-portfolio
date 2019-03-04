@@ -2,7 +2,7 @@
     position: relative;
     padding: .125em;
     color: inherit;
-    background: linear-gradient(to bottom, transparent 0, $color-primary 0) no-repeat 0 ($gutter * 1.5);
+    background: linear-gradient(to bottom, transparent 0, $color-primary 0) no-repeat 0 1em;
     text-decoration: none;
     transition: $transition-time;
     font-weight: 600;
