@@ -9,7 +9,7 @@ $breakpoints: (
 
 $white: #eee;
 $black: #111;
-$blue: #007bb5;
+$blue: #005882;
 
 $color-text-default: $white;
 $color-text-reversed: $black;
@@ -20,5 +20,5 @@ $color-primary: $blue;
 $transition-time: 0.3s;
 $gutter: 10px;
 
-$font-family: Ubuntu;
+$font-family: system-ui, sans-serif;
 $font-sizes: (xs: 14px, md: 16px);
