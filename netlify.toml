@@ -3,7 +3,7 @@
 [build]
   base = "/"
   publish = "build/"
-  command = "yarn run build"
+  command = "yarn run build-prod"
 
 [[redirects]]
   from = "https://upbeat-beaver-8058a1.netlify.com/*"
