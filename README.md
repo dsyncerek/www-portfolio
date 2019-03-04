@@ -3,4 +3,4 @@
 [![devDependencies Status](https://david-dm.org/dsyncerek/www-portfolio/dev-status.svg)](https://david-dm.org/dsyncerek/www-portfolio?type=dev)
 
 
-My personal site: [dsyncerek.pl](https://dsyncerek.pl/).
+My personal site: [dsyncerek.dev](https://dsyncerek.dev/).
