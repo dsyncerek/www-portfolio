@@ -6,7 +6,7 @@
   command = "yarn run build"
 
 [[redirects]]
-  from = "http://upbeat-beaver-8058a1.netlify.com/*"
+  from = "https://upbeat-beaver-8058a1.netlify.com/*"
   to = "https://dsyncerek.dev/:splat"
   force = true
 
