@@ -1,5 +1,4 @@
 [Settings]
-ID = "dsyncerek-www-portfolio"
 
 [build]
   base = "/"
