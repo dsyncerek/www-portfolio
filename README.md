@@ -4,3 +4,5 @@
 
 
 My personal site: [dsyncerek.dev](https://dsyncerek.dev/).
+
+Based on [dsyncerek/front-end-starter](https://github.com/dsyncerek/front-end-starter).
