@@ -1,4 +1,4 @@
-import Sky from "./Sky";
+import Sky from './Sky';
 
 new Sky({
   galaxies: window.innerWidth >= 992 ? 10 : 5,
