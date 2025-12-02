@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SocialButton from '../components/SocialButton/SocialButton.astro';
+---
+
+<Layout>
+  <main class="container">
+    <h1 class="heading">Dariusz Syncerek</h1>
+    <p class="emoji-text mt-8">🎓👨‍💻🧗🕺♠️🎮</p>
+    <div class="text-container mt-16">
+      <p>
+        Jestem <b>magistrem inżynierem informatyki</b>, absolwentem Politechniki Łódzkiej. Zawodowo realizuję się jako
+        <b>Frontend Developer</b>, tworząc nowoczesne interfejsy głównie w ekosystemie React.
+      </p>
+      <p class="mt-4">
+        Poza kodowaniem dbam o aktywny tryb życia. Regularnie trenuję na <b>ściance wspinaczkowej</b>, a gdy pogoda
+        pozwala, ruszam w skały. Rozwijam się również artystycznie, ucząc się <b>tańca towarzyskiego</b>. Mam za sobą
+        przeszłość w <b>brydżu sportowym</b> – dziś gram już głównie towarzysko. W wolnych chwilach lubię zresetować głowę
+        przy dobrej grze na konsoli lub PC.
+      </p>
+    </div>
+    <div class="social-buttons mt-16">
+      <SocialButton type="mail" link="mailto:dsyncerek@outlook.com" label="Email" />
+      <SocialButton type="facebook" link="https://www.facebook.com/dsyncerek" label="Facebook" />
+      <SocialButton type="linkedin" link="https://www.linkedin.com/in/dsyncerek/" label="LinkedId" />
+      <SocialButton type="github" link="https://github.com/dsyncerek" label="GitHub" />
+      <SocialButton type="instagram" link="https://www.instagram.com/dsyncerek/" label="Instagram" />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  @reference "tailwindcss";
+
+  .container {
+    @apply max-w-5xl mx-auto px-5 text-center my-32;
+  }
+
+  .text-container {
+    @apply max-w-xl mx-auto text-base/7;
+  }
+
+  .heading {
+    @apply text-7xl tracking-wider;
+  }
+
+  .emoji-text {
+    @apply text-3xl tracking-widest;
+  }
+
+  .social-buttons {
+    @apply flex flex-wrap justify-center gap-3;
+  }
+</style>

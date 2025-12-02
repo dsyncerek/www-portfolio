@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import '@fontsource/oswald';
+import SkyBackground from '../components/SkyBackground/SkyBackground.astro';
+---
+
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#111" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://dsyncerek.dev/" />
+    <meta property="og:image" content="https://dsyncerek.dev/assets/images/cover.png" />
+    <meta name="title" property="og:title" content="Dariusz Syncerek - Web Developer" />
+    <meta name="author" content="Dariusz Syncerek" />
+    <meta name="keywords" content="Dariusz,Syncerek" />
+    <title>Dariusz Syncerek | dsyncerek.dev</title>
+    <link rel="icon" href="/icon.jpg" />
+  </head>
+  <body>
+    <SkyBackground />
+    <slot />
+    <script type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-T1CJVWSEJG"></script>
+    <script type="text/partytown">
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        dataLayer.push(arguments);
+      };
+      gtag('js', new Date());
+      gtag('config', 'G-T1CJVWSEJG');
+    </script>
+  </body>
+</html>

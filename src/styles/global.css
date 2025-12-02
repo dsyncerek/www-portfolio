@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+body {
+  position: relative;
+  background: #111;
+  @apply text-white;
+}
+
+h1 {
+  font-family: 'Oswald', var(--font-sans);
+}

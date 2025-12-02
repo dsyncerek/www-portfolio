@@ -1,0 +1,67 @@
+---
+import { getColor, getIcon } from './config.ts';
+
+const { link, type, label } = Astro.props;
+
+const Icon = getIcon(type);
+const color = getColor(type);
+---
+
+<a href={link} target="_blank" rel="nofollow" class="social-button" aria-label={label}>
+  <Icon />
+</a>
+
+<style define:vars={{ bgColor: color }}>
+  .social-button {
+    --size: 56px;
+    --background: #fff;
+    --transition-time: 0.3s;
+    --active-color: #fff;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+    width: var(--size);
+    height: var(--size);
+    text-decoration: none;
+    border-radius: 100%;
+    background: var(--background);
+    text-align: center;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      display: block;
+      width: 0;
+      height: 0;
+      border-radius: 100%;
+      transition: var(--transition-time);
+      background: var(--bgColor);
+    }
+
+    & :global(svg) {
+      position: relative;
+      z-index: 1;
+      transition: var(--transition-time);
+      height: 50%;
+      width: 50%;
+      fill: var(--bgColor);
+    }
+
+    &:focus,
+    &:hover {
+      &::after {
+        width: calc(100% + 2px);
+        height: calc(100% + 2px);
+        margin-left: calc(-50% - 1px);
+      }
+
+      & :global(svg) {
+        fill: var(--active-color);
+      }
+    }
+  }
+</style>
