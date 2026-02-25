@@ -5,12 +5,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "format": "prettier . --write --ignore-path .gitignore",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^12.6.12",
     "@astrojs/partytown": "^2.1.4",
     "@fontsource/oswald": "^5.2.8",
     "@tailwindcss/vite": "^4.1.17",
@@ -21,7 +24,8 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
     "prettier": "3.7.3",
-    "prettier-plugin-astro": "0.14.1"
+    "prettier-plugin-astro": "0.14.1",
+    "wrangler": "^4.68.1"
   },
   "engines": {
     "node": ">=22"
