@@ -1,54 +1,112 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import SocialButton from '../components/SocialButton/SocialButton.astro';
+import flashtrackScreenshot from '../assets/flashtrack.avif';
 ---
 
 <Layout>
-  <main class="container">
-    <h1 class="heading">Dariusz Syncerek</h1>
-    <p class="emoji-text mt-8">🎓👨‍💻🧗🕺♠️🎮</p>
-    <div class="text-container mt-16">
+  <main class="page">
+    <header>
+      <h1 class="name">
+        <span>Dariusz</span>
+        <span>Syncerek</span>
+      </h1>
+      <p class="role">Fullstack developer and climber.</p>
+      <nav class="social-buttons" aria-label="Contact">
+        <SocialButton type="mail" link="mailto:dsyncerek@outlook.com" label="Email" />
+        <SocialButton type="facebook" link="https://www.facebook.com/dsyncerek" label="Facebook" />
+        <SocialButton type="linkedin" link="https://www.linkedin.com/in/dsyncerek/" label="LinkedIn" />
+        <SocialButton type="github" link="https://github.com/dsyncerek" label="GitHub" />
+        <SocialButton type="instagram" link="https://www.instagram.com/dsyncerek/" label="Instagram" />
+      </nav>
+    </header>
+
+    <div class="bio">
       <p>
         I hold a <b>Master of Science in Computer Science</b> from Lodz University of Technology. Professionally, I work as
         a <b>Fullstack Developer</b>, building modern web applications with a focus on the React ecosystem.
       </p>
-      <p class="mt-4">
+      <p>
         Outside of coding, I keep an active lifestyle. I train regularly at the <b>climbing wall</b>, and when the
         weather allows, I head out to the rocks. I also develop my artistic side by learning <b>ballroom dancing</b>. I
         have a background in <b>competitive bridge</b> – these days I mostly play socially. In my free time, I like to unwind
         with a good game on console or PC.
       </p>
     </div>
-    <div class="social-buttons mt-16">
-      <SocialButton type="mail" link="mailto:dsyncerek@outlook.com" label="Email" />
-      <SocialButton type="facebook" link="https://www.facebook.com/dsyncerek" label="Facebook" />
-      <SocialButton type="linkedin" link="https://www.linkedin.com/in/dsyncerek/" label="LinkedIn" />
-      <SocialButton type="github" link="https://github.com/dsyncerek" label="GitHub" />
-      <SocialButton type="instagram" link="https://www.instagram.com/dsyncerek/" label="Instagram" />
-    </div>
+
+    <section class="project" aria-label="Projects">
+      <div class="project-text">
+        <h2 class="project-name">FlashTrack</h2>
+        <p>
+          An app I built for climbing gyms. Setters add routes in a panel, climbers log ascents and rate routes on their
+          phones, and competitions score themselves.
+        </p>
+        <a href="https://flashtrack.live/en/" target="_blank" rel="noopener" class="project-link"
+          >Visit flashtrack.live</a
+        >
+      </div>
+      <Image
+        src={flashtrackScreenshot}
+        alt="FlashTrack route board on a phone, listing routes with their grades, ratings and ascents"
+        width={440}
+        class="project-image"
+      />
+    </section>
   </main>
 </Layout>
 
 <style>
-  @reference "tailwindcss";
+  @reference "../styles/global.css";
 
-  .container {
-    @apply max-w-5xl mx-auto px-5 text-center my-32;
+  .page {
+    @apply mx-auto max-w-2xl px-5 py-24 sm:py-32;
   }
 
-  .text-container {
-    @apply max-w-xl mx-auto text-base/7;
+  .name {
+    @apply text-starlight uppercase;
+    font-size: clamp(4rem, 17vw, 8.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+
+    & span {
+      display: block;
+    }
   }
 
-  .heading {
-    @apply text-7xl tracking-wider;
+  .role {
+    @apply mt-6 text-dusk text-xl italic;
   }
 
-  .emoji-text {
-    @apply text-3xl tracking-widest;
+  .bio {
+    @apply mt-14 space-y-5;
+    max-width: 36rem;
+  }
+
+  .project {
+    @apply mt-20 grid gap-8 rounded-3xl border border-ridge p-6 sm:grid-cols-[1fr_12rem] sm:p-8;
+    background: color-mix(in srgb, var(--color-night) 80%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .project-text {
+    @apply flex flex-col items-start gap-4;
+  }
+
+  .project-name {
+    @apply text-4xl leading-none tracking-wide;
+  }
+
+  .project-link {
+    @apply mt-auto text-headlamp underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  .project-image {
+    @apply h-72 w-full rounded-2xl border border-ridge object-cover object-top sm:h-80;
   }
 
   .social-buttons {
-    @apply flex flex-wrap justify-center gap-3;
+    @apply mt-8 flex flex-wrap gap-3;
   }
 </style>

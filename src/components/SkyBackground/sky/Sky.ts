@@ -6,6 +6,7 @@ type SkyOptions = {
   starsInGalaxy: number;
   freeStaticStars: number;
   freeMovableStars: number;
+  movable: boolean;
 };
 
 export default class Sky {
@@ -25,7 +26,7 @@ export default class Sky {
 
   createChildren(options: SkyOptions) {
     for (let i = 0; i < options.galaxies; i++) {
-      new Galaxy(this.$element, { stars: options.starsInGalaxy });
+      new Galaxy(this.$element, { stars: options.starsInGalaxy, movable: options.movable });
     }
 
     for (let i = 0; i < options.freeStaticStars; i++) {
@@ -33,7 +34,7 @@ export default class Sky {
     }
 
     for (let i = 0; i < options.freeMovableStars; i++) {
-      new Star(this.$element, { movable: true });
+      new Star(this.$element, { movable: options.movable });
     }
   }
 }

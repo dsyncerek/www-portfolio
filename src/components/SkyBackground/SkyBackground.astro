@@ -1,6 +1,7 @@
 <style is:global>
   .sky {
-    background: #111;
+    background: var(--color-night);
+    animation: sky-fade-in 2.4s ease-out both;
     position: fixed;
     top: 0;
     left: 0;
@@ -27,12 +28,30 @@
       transition: 180s linear;
     }
   }
+
+  @keyframes sky-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky {
+      animation: none;
+
+      .galaxy,
+      .star {
+        transition: none;
+      }
+    }
+  }
 </style>
 
 <script>
   import Sky from './sky/Sky.ts';
 
   new Sky({
+    movable: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     galaxies: window.innerWidth >= 992 ? 10 : 5,
     starsInGalaxy: Math.floor((window.innerHeight * window.innerWidth) / 100000),
     freeMovableStars: Math.floor((window.innerHeight * window.innerWidth) / 10000),

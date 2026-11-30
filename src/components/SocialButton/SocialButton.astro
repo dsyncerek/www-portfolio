@@ -7,13 +7,13 @@ const Icon = getIcon(type);
 const color = getColor(type);
 ---
 
-<a href={link} target="_blank" rel="nofollow" class="social-button" aria-label={label}>
+<a href={link} target="_blank" rel="nofollow noopener" class="social-button" aria-label={label}>
   <Icon />
 </a>
 
 <style define:vars={{ bgColor: color }}>
   .social-button {
-    --size: 56px;
+    --size: 44px;
     --background: #fff;
     --transition-time: 0.3s;
     --active-color: #fff;

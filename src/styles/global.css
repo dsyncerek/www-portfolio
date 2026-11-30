@@ -1,11 +1,35 @@
 @import 'tailwindcss';
 
-body {
-  position: relative;
-  background: #111;
-  @apply text-white;
+@theme {
+  --color-night: #111;
+  --color-starlight: #e6eaf4;
+  --color-dusk: #9a9a9a;
+  --color-headlamp: #f3b54a;
+  --color-ridge: #2c2c2c;
+  --font-display: 'Oswald', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
 }
 
-h1 {
-  font-family: 'Oswald', var(--font-sans);
+body {
+  position: relative;
+  background: var(--color-night);
+  color: var(--color-starlight);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+}
+
+b {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-headlamp);
+  outline-offset: 3px;
 }
