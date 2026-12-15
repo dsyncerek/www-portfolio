@@ -1,43 +1,94 @@
-# Astro Starter Kit: Minimal
+> **Created in 2017, rebuilt in 2025–2026.** The site started as a hand-written page, later moved to Twig, was migrated to
+> Astro in 2025 and redesigned in 2026 with the help of an AI coding assistant.
 
-```sh
-npm create astro@latest -- --template minimal
+[![CI](https://github.com/dsyncerek/www-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/dsyncerek/www-portfolio/actions/workflows/ci.yml)
+
+# www-portfolio
+
+My personal website: a single page with a short bio, contact links and a featured project, drawn over an animated
+starry sky.
+
+**Live:** [dsyncerek.dev](https://dsyncerek.dev/)
+
+![dsyncerek.dev](public/cover.png)
+
+## Features
+
+- Static, single-page site built with Astro – no client-side framework, only a small script for the background
+- Animated night sky: "galaxies" and stars generated for the current viewport size, drifting slowly with CSS transitions
+- Respects `prefers-reduced-motion` (the sky stays still and the fade-in is disabled)
+- Featured project card ([FlashTrack](https://flashtrack.live/en/)) with an optimized AVIF screenshot (`astro:assets`)
+- Self-hosted fonts (Oswald, Source Serif 4) via Fontsource
+- Open Graph tags with a cover image
+- Google Analytics loaded off the main thread with Partytown
+
+## Tech stack
+
+| Area      | Technologies                                                         |
+| --------- | -------------------------------------------------------------------- |
+| Framework | Astro 7 (static output), TypeScript                                  |
+| Styling   | Tailwind CSS 4 (`@tailwindcss/vite`, `@theme` tokens), scoped styles |
+| Other     | Fontsource, `@astrojs/partytown`                                     |
+| Tooling   | Prettier 3 + `prettier-plugin-astro`, husky + lint-staged            |
+| Platform  | Node.js 24 (see `.nvmrc`), npm, GitHub Actions, Cloudflare           |
+
+## Getting started
+
+Requirements: Node.js 22 or newer (24 in `.nvmrc`) and npm.
+
+```bash
+git clone https://github.com/dsyncerek/www-portfolio.git
+cd www-portfolio
+nvm use
+npm install
+npm run dev                          # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Scripts
 
-## 🚀 Project Structure
+| Script                 | Description                                   |
+| ---------------------- | --------------------------------------------- |
+| `npm run dev`          | Start the Astro dev server                    |
+| `npm run build`        | Build the static site to `dist/`              |
+| `npm run preview`      | Serve the production build locally            |
+| `npm run format`       | Format with Prettier                          |
+| `npm run format:check` | Check formatting without writing (used in CI) |
 
-Inside of your Astro project, you'll see the following folders and files:
+A pre-commit hook (husky + lint-staged) formats staged files with Prettier.
+
+## Project structure
 
 ```text
-/
-├── public/
+.
+├── public/                         # favicon and Open Graph cover image
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── assets/                     # images processed by astro:assets
+│   ├── components/
+│   │   ├── SkyBackground/          # animated background
+│   │   │   ├── SkyBackground.astro # styles + client script that builds the sky
+│   │   │   └── sky/                # Sky, Galaxy, Star classes and helpers
+│   │   └── SocialButton/           # icon links (email, GitHub, LinkedIn, …)
+│   ├── layouts/Layout.astro        # <head>, meta tags, fonts, analytics
+│   ├── pages/index.astro           # the page itself
+│   └── styles/global.css           # Tailwind import, theme tokens, base styles
+├── astro.config.mjs                # Tailwind (Vite plugin) + Partytown
+└── .github/                        # CI workflow, Dependabot
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## How the sky works
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+`SkyBackground.astro` runs a small TypeScript script in the browser. `Sky` creates a fixed, full-screen layer and fills
+it with:
 
-Any static assets, like images, can be placed in the `public/` directory.
+- **galaxies** – clusters of stars (10 on wide screens, 5 on narrow ones),
+- **free stars** – some static, some moving; their number scales with the viewport area.
 
-## 🧞 Commands
+Each moving element gets a random target position and slides towards it with a long CSS `transition`, so the animation
+costs almost nothing on the main thread. With `prefers-reduced-motion: reduce` nothing moves.
 
-All commands are run from the root of the project, from a terminal:
+## Deployment
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+`npm run build` produces a fully static site in `dist/`, which can be hosted on any static host. The live site is served
+through Cloudflare at [dsyncerek.dev](https://dsyncerek.dev/).
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## [License](LICENSE)

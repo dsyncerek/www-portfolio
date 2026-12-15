@@ -2,12 +2,22 @@
   "name": "www-portfolio",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "description": "Personal website of Dariusz Syncerek – Astro 7, Tailwind CSS 4 and an animated starry sky.",
+  "homepage": "https://dsyncerek.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dsyncerek/www-portfolio.git"
+  },
+  "author": "Dariusz Syncerek",
+  "license": "MIT",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier . --write --ignore-path .gitignore",
+    "format:check": "prettier . --check --ignore-path .gitignore",
     "prepare": "husky || true"
   },
   "dependencies": {
