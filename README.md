@@ -72,6 +72,7 @@ A pre-commit hook (husky + lint-staged) formats staged files with Prettier.
 │   ├── pages/index.astro           # the page itself
 │   └── styles/global.css           # Tailwind import, theme tokens, base styles
 ├── astro.config.mjs                # Tailwind (Vite plugin) + Partytown
+├── wrangler.jsonc                  # Cloudflare Workers static assets config
 └── .github/                        # CI workflow, Dependabot
 ```
 
@@ -88,7 +89,17 @@ costs almost nothing on the main thread. With `prefers-reduced-motion: reduce` n
 
 ## Deployment
 
-`npm run build` produces a fully static site in `dist/`, which can be hosted on any static host. The live site is served
-through Cloudflare at [dsyncerek.dev](https://dsyncerek.dev/).
+`npm run build` produces a fully static site in `dist/`, which can be hosted on any static host.
+
+The live site runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static assets,
+deployed by Workers Builds on every push to `master`:
+
+| Setting        | Value                                          |
+| -------------- | ---------------------------------------------- |
+| Build command  | `npm run build`                                |
+| Deploy command | `npx wrangler deploy` (reads `wrangler.jsonc`) |
+| Domain         | custom domain `dsyncerek.dev`                  |
+
+`wrangler.jsonc` only uploads `dist/` as assets; no Worker code and no `@astrojs/cloudflare` adapter are needed.
 
 ## [License](LICENSE)

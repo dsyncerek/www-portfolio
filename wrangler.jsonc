@@ -1,0 +1,10 @@
+// Static site: Cloudflare Workers Builds runs `npm run build` and `npx wrangler deploy`,
+// which uploads dist/ as static assets. Without this file wrangler runs its Astro autoconfig
+// (adds @astrojs/cloudflare) on every deploy.
+{
+  "name": "www-portfolio",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+  },
+}
